@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signal Strength</title>
+    <style>
+        /* 1. MODERN DESIGN SYSTEM */
+        :root {
+            --bg-pink: #fce4ec; /* Soft aesthetic pink */
+            --text-main: #4a4a4a;
+            --accent: #ff4d6d;
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Segoe UI', 'Roboto', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-pink);
+            /* Subtle gradient for depth */
+            background: linear-gradient(135deg, #fce4ec 0%, #ffebee 100%);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* 2. CENTERED CONTENT BOX */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: left;
+            position: relative;
+        }
+
+        /* Title Styling */
+        h1 {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+
+        /* Poem Body Styling */
+        #typewriter {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.8;
+            min-height: 300px; /* Prevents jumping */
+        }
+
+        /* 3. MODERN CURSOR */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--accent);
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            #typewriter { font-size: 1.1rem; }
+            h1 { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Signal Strength</h1>
+        <div id="typewriter"></div>
+    </div>
+
+    <script>
+        // 4. THE POEM DATA
+        const lines = [
+            "Heartbeat icons on a glass screen,",
+            "The closest I can get to your skin.",
+            "We are ghosts in the wires,",
+            "Burning through batteries and data plans",
+            "Just to feel like we’re in the same room.",
+            "The lag is a thief,",
+            "Stealing the end of your laughter—",
+            "But I’d take a pixelated version of you",
+            "Over a high-definition world",
+            "Without you in it."
+        ];
+
+        const typingSpeed = 70; // Speed of each character (ms)
+        const lineDelay = 800;  // Pause between lines (ms)
+        const container = document.getElementById('typewriter');
+
+        // 5. THE ENGINE
+        async function runAnimation() {
+            // Create cursor
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+
+            for (let i = 0; i < lines.length; i++) {
+                const lineText = lines[i];
+                const lineDiv = document.createElement('div');
+                container.appendChild(lineDiv);
+
+                // Type character by character
+                for (const char of lineText) {
+                    lineDiv.textContent += char;
+                    lineDiv.appendChild(cursor);
+                    await new Promise(resolve => setTimeout(resolve, typingSpeed));
+                }
+
+                // Pause at end of line
+                await new Promise(resolve => setTimeout(resolve, lineDelay));
+            }
+        }
+
+        // Start when ready
+        window.onload = runAnimation;
+    </script>
+</body>
+</html>
