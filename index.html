@@ -3,103 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Until Then</title>
+    <title>Connection</title>
     <style>
+        /* 1. MODERN DESIGN SYSTEM */
+        :root {
+            --bg-pink: #fce4ec; /* Soft aesthetic pink */
+            --text-main: #4a4a4a;
+            --accent: #ff4d6d;
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Segoe UI', 'Roboto', sans-serif;
+        }
+
         body {
             margin: 0;
-            height: 100vh;
+            padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #ffe6eb;
-            font-family: 'Georgia', serif; /* Classy Serif Font */
+            min-height: 100vh;
+            background-color: var(--bg-pink);
+            /* Subtle gradient for depth */
+            background: linear-gradient(135deg, #fce4ec 0%, #ffebee 100%);
+            color: var(--text-main);
             overflow: hidden;
-            text-align: center;
         }
 
+        /* 2. CENTERED CONTENT BOX */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: left;
+            position: relative;
+        }
+
+        /* Title Styling */
+        h1 {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+
+        /* Poem Body Styling */
         #typewriter {
-            font-size: 1.5rem;
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
             font-style: italic;
-            color: #5d2e46; /* Deep Rose Color */
-            z-index: 10;
-            padding: 20px;
+            line-height: 1.8;
+            min-height: 300px; /* Prevents jumping */
         }
 
+        /* 3. MODERN CURSOR */
         .cursor {
-            border-right: 2px solid #5d2e46;
-            margin-left: 5px;
-            animation: blink 1s step-end infinite;
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--accent);
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
         }
-        @keyframes blink { 50% { border-color: transparent; } }
 
-        /* RAIN ANIMATION */
-        .rose {
-            position: absolute;
-            top: -50px;
-            font-size: 28px;
-            opacity: 0.6;
-            animation: fall linear forwards;
+        @keyframes blink {
+            50% { opacity: 0; }
         }
-        @keyframes fall {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(110vh) rotate(360deg); }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            #typewriter { font-size: 1.1rem; }
+            h1 { font-size: 0.9rem; }
         }
     </style>
 </head>
 <body>
 
-    <div id="typewriter"></div>
+    <div class="container">
+        <h1>Signal Strength</h1>
+        <div id="typewriter"></div>
+    </div>
 
     <script>
-        const poemLines = [
-            "We are miles apart,",
-            "But we are looking at the same moon.",
+        // 4. THE POEM DATA
+        const lines = [
+            "Connecting to server...",
+            "Signal strength: 100%",
             "",
-            "Every day is one day closer.",
-            "Every lonely night is a payment,",
-            "For the morning I wake up next to you.",
+            "I touch the glass screen,",
+            "Wishing it was your hand.",
+            "We are ghosts in the wifi,",
+            "Living in different time zones,",
+            "Sleeping under different stars.",
             "",
-            "Until then...",
-            "I'll send you my love,",
-            "Falling like rain."
+            "But love doesn't need a map.",
+            "It just needs a signal.",
+            "And you are my strongest connection."
         ];
 
-        async function playAnim() {
-            const container = document.getElementById('typewriter');
+        const typingSpeed = 70; // Speed of each character (ms)
+        const lineDelay = 800;  // Pause between lines (ms)
+        const container = document.getElementById('typewriter');
+
+        // 5. THE ENGINE
+        async function runAnimation() {
+            // Create cursor
             const cursor = document.createElement('span');
             cursor.className = 'cursor';
-            
-            for (let line of poemLines) {
-                const div = document.createElement('div');
-                div.style.minHeight = "1.5rem"; // Keeps layout stable
-                container.appendChild(div);
 
-                for (let char of line) {
-                    div.innerHTML = char + cursor.outerHTML; // Keep cursor at end
-                    div.textContent = div.textContent.replace("undefined", ""); // Cleanup
-                    await new Promise(r => setTimeout(r, 90));
-                    // Re-append cursor visually logic handled by innerHTML refresh
-                    div.innerHTML = div.innerHTML.replace('<span class="cursor"></span>', '') + '<span class="cursor"></span>';
+            for (let i = 0; i < lines.length; i++) {
+                const lineText = lines[i];
+                const lineDiv = document.createElement('div');
+                container.appendChild(lineDiv);
+
+                // Type character by character
+                for (const char of lineText) {
+                    lineDiv.textContent += char;
+                    lineDiv.appendChild(cursor);
+                    await new Promise(resolve => setTimeout(resolve, typingSpeed));
                 }
-                await new Promise(r => setTimeout(r, 800));
+
+                // Pause at end of line
+                await new Promise(resolve => setTimeout(resolve, lineDelay));
             }
         }
 
-        function dropRose() {
-            const r = document.createElement('div');
-            r.innerText = '🌹';
-            r.className = 'rose';
-            r.style.left = Math.random() * 100 + 'vw';
-            r.style.animationDuration = Math.random() * 4 + 2 + 's';
-            r.style.opacity = Math.random();
-            document.body.appendChild(r);
-            setTimeout(() => r.remove(), 6000);
-        }
-
-        window.onload = () => {
-            playAnim();
-            setInterval(dropRose, 250); // Heavy rain
-        };
+        // Start when ready
+        window.onload = runAnimation;
     </script>
 </body>
 </html>
